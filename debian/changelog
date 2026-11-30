@@ -1,3 +1,21 @@
+xor (0.0.3) unstable; urgency=medium
+
+  * Security fixes:
+    - Authenticate ciphertext with a fresh random one-time HMAC-SHA256 key;
+      verify the tag before writing any plaintext.
+    - Create key and output files with owner-only (0600) permissions.
+    - Refuse to overwrite existing key files unless -f/--force is given,
+      preventing accidental one-time-pad key reuse.
+    - Zero sensitive buffers before freeing them and remove partial outputs
+      on failure.
+    - Reject input/key/output path aliases before creating files.
+    - Use getrandom()/BCryptGenRandom with CSPRNG fallbacks, and fstat the
+      opened descriptors to avoid stat/open races.
+    - Fix parsing so -f/--force can appear anywhere on the command line.
+    - Document the new file formats and remove obsolete haveged advice.
+
+ -- Jakob Flierl <jakob.flierl@gmail.com>  Mon, 30 Nov 2026 00:00:00 +0000
+
 xor (0.0.2) unstable; urgency=medium
 
   * Cross-platform Windows portability:
