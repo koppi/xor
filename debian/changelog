@@ -12,6 +12,7 @@ xor (0.0.3) unstable; urgency=medium
     - Use getrandom()/BCryptGenRandom with CSPRNG fallbacks, and fstat the
       opened descriptors to avoid stat/open races.
     - Fix parsing so -f/--force can appear anywhere on the command line.
+    - Build Windows binaries with MSYS2 UCRT64 instead of MinGW cross-compilation.
     - Document the new file formats and remove obsolete haveged advice.
 
  -- Jakob Flierl <jakob.flierl@gmail.com>  Mon, 30 Nov 2026 00:00:00 +0000

@@ -19,6 +19,8 @@ Or build the single file directly:
 curl -L 'https://github.com/koppi/xor/raw/master/xor.c' | gcc -O3 -x c -o /usr/local/bin/xor -
 ```
 
+On Windows, use an MSYS2 **UCRT64** shell with `mingw-w64-ucrt-x86_64-gcc` and `make`, then run `make WINDOWS=1 release`.
+
 Random bytes come from `getrandom()` on Linux, `BCryptGenRandom`/`CryptGenRandom` on Windows, with `/dev/urandom` as a fallback. All are cryptographically secure sources.
 
 ## Usage
