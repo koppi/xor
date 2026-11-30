@@ -109,9 +109,15 @@ jobs:
             -e DISTRO="${{ matrix.distro }}" \
             ${{ matrix.distro }}:"${CODENAME}" bash -ec '
             export DEBIAN_FRONTEND=noninteractive
-            if [ "$DISTRO" = "debian" ] && [ "$CODENAME" = "buster" ]; then
-              echo "deb http://archive.debian.org/debian buster main" > /etc/apt/sources.list
-              echo "deb http://archive.debian.org/debian-security buster/updates main" >> /etc/apt/sources.list
+            # Buster and Bullseye have moved off the regular mirrors.
+            if [ "$DISTRO" = "debian" ] && { [ "$CODENAME" = "buster" ] || [ "$CODENAME" = "bullseye" ]; }; then
+              SECURITY_SUITE="${CODENAME}/updates"
+              if [ "$CODENAME" = "bullseye" ]; then
+                SECURITY_SUITE="bullseye-security"
+              fi
+              echo "deb http://archive.debian.org/debian ${CODENAME} main" > /etc/apt/sources.list
+              echo "deb http://archive.debian.org/debian-security ${SECURITY_SUITE} main" >> /etc/apt/sources.list
+              echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive-valid-until
             fi
             apt-get update -qq
             apt-get install -y -qq build-essential devscripts debhelper dh-make equivs

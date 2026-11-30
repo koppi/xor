@@ -241,8 +241,11 @@ static int win32_random_buf(unsigned char *buf, size_t len)
 	HMODULE bcrypt = LoadLibraryA("bcrypt.dll");
 	if (bcrypt) {
 		typedef LONG (WINAPI *genrandom_fn)(void *, unsigned char *, ULONG, ULONG);
-		genrandom_fn gen = (genrandom_fn)GetProcAddress(bcrypt, "BCryptGenRandom");
-		if (gen) {
+		genrandom_fn gen;
+		FARPROC proc = GetProcAddress(bcrypt, "BCryptGenRandom");
+		if (proc && sizeof(proc) == sizeof(gen)) {
+			/* memcpy avoids a cast between incompatible function pointer types. */
+			memcpy(&gen, &proc, sizeof(gen));
 			LONG status = gen(NULL, buf, (ULONG)len, 0x00000002UL); /* BCRYPT_USE_SYSTEM_PREFERRED_RNG */
 			FreeLibrary(bcrypt);
 			if (status == 0)
