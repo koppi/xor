@@ -117,7 +117,7 @@ jobs:
               fi
               echo "deb http://archive.debian.org/debian ${CODENAME} main" > /etc/apt/sources.list
               echo "deb http://archive.debian.org/debian-security ${SECURITY_SUITE} main" >> /etc/apt/sources.list
-              echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive-valid-until
+              echo "Acquire::Check-Valid-Until \"false\";" > /etc/apt/apt.conf.d/99archive-valid-until
             fi
             apt-get update -qq
             apt-get install -y -qq build-essential devscripts debhelper dh-make equivs
